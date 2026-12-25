@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spencer, Indiana – A Friendly Town Guide</title>
+<meta name="description" content="Restaurants, schools, shops, parks, events and the county and town contacts you need in Spencer, Indiana 47460.">
+<meta property="og:title" content="Spencer, Indiana">
+<meta property="og:description" content="Food, schools, shops, parks and the numbers you need, all in one place.">
+<meta property="og:image" content="https://strouac.github.io/spencer-indiana/img/share.jpg">
+<meta property="og:url" content="https://strouac.github.io/spencer-indiana/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Cpath d='M7 25h18v-9H7zm3-10a6 6 0 0 1 12 0zM15 4h2v5h-2z' fill='%23e39a5b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+ <div class="nav-in">
+  <a class="brand" href="#top">Spencer</a>
+  <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
+  <nav id="links" aria-label="Main">
+   <a href="#eat">Eat</a><a href="#shop">Businesses</a><a href="#schools">Schools</a><a href="#government">Government</a><a href="#outdoors">Outdoors</a><a href="#events">Things to do</a><a href="#history">History</a><a href="#numbers">Numbers</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+ <img src="img/courthouse.webp" srcset="img/courthouse-s.webp 900w, img/courthouse.webp 1920w" sizes="100vw" width="1920" height="1289" alt="The limestone Owen County Courthouse and its copper dome in downtown Spencer" fetchpriority="high">
+ <div class="hero-t">
+  <h1>Spencer, Indiana</h1>
+  <p>Small town. Big welcome.</p>
+  <div class="btns"><a class="btn" href="#eat">Find a bite</a><a class="btn ghost" href="#numbers">Get a number</a></div>
+ </div>
+</section>
+
+<section class="quick" aria-label="Quick links"><div class="wrap">
+ <a href="https://www.spencer.in.gov/service__utility_bill/index.php">Pay a sewer bill</a>
+ <a href="https://www.owencounty.in.gov/public-services/property-taxes/">Pay property tax</a>
+ <a href="https://www.owencounty.in.gov/emergency-alerts/emergency-alert-signup-hyper-reach/">Get emergency alerts</a>
+ <a href="https://www.socs.k12.in.us/">School calendar</a>
+ <a href="https://www.spencertivoli.org/">Movie times</a>
+ <a href="https://owenlib.org/events">Library events</a>
+</div></section>
+
+<section class="wrap pad" id="weather" aria-label="Weather">
+ <div class="wx">
+  <div class="wx-now"><h2>Right now in Spencer</h2><p class="temp" id="temp">--°</p><p id="cond">Loading the forecast…</p></div>
+  <div class="wx-days" id="days"></div>
+  <p class="wx-src"><a href="https://forecast.weather.gov/MapClick.php?lat=39.2867&amp;lon=-86.7625">National Weather Service forecast</a></p>
+ </div>
+ <div id="alerts" role="status"></div>
+</section>
+
+<section class="wrap pad" id="about">
+ <h2 class="big">The heart of Owen County.<br><span>And once, of the whole country.</span></h2>
+ <p class="lead">Spencer sits along the White River, 55 miles southwest of Indianapolis and about 17 miles west of Bloomington. It’s the county seat, with a limestone courthouse in the middle of a square full of local shops. In 1920 the Census placed the center of the entire U.S. population about eight miles from here.</p>
+ <dl class="stats">
+  <div><dt>Founded</dt><dd>1820</dd></div><div><dt>People, 2020 Census</dt><dd>2,454</dd></div><div><dt>ZIP code</dt><dd>47460</dd></div><div><dt>Indiana’s first state park</dt><dd>1916</dd></div>
+ </dl>
+</section>
+
+<section class="gray pad" id="eat"><div class="wrap">
+ <h2 class="big">Come hungry.</h2>
+ <p class="lead">Fried chicken, pad Thai, a pint on the square. Hours change, so call before you make a special trip.</p>
+ <div class="chips" id="eatf" role="group" aria-label="Filter places to eat"><button aria-pressed="true" data-f="">All</button><button aria-pressed="false" data-f="meals">Meals</button><button aria-pressed="false" data-f="sweets">Coffee and sweets</button><button aria-pressed="false" data-f="drinks">Beer and wine</button></div>
+ <div class="cards" id="eatlist">{{EAT}}</div>
+ <button class="btn more" id="moreeat" hidden>Show all places to eat</button>
+ <p class="note">In a hurry? McDonald’s, Dairy Queen, Pizza Hut and Subway are in town too.</p>
+</div></section>
+
+<section class="wrap pad" id="shop">
+ <h2 class="big">Local business, front and center.</h2>
+ <p class="lead">Search {{NBIZ}} shops, services, churches and employers in and around Spencer.</p>
+ <div class="finder">
+  <label for="q">Search businesses</label><input id="q" type="search" placeholder="Try florist, bank or vet" autocomplete="off">
+  <label for="cat">Category</label><select id="cat"><option value="">All categories</option>{{CATS}}</select>
+ </div>
+ <p class="count" id="count" role="status"></p>
+ <ul class="dir" id="dir">{{BIZ}}</ul>
+ <button class="btn more" id="more" hidden>Show all businesses</button>
+ <p class="note">Need more? See the <a href="https://www.myowencountychamber.com/2-9-26">Chamber of Commerce directory</a> or the <a href="https://www.spencermainstreet.org/general-4">downtown list from Spencer Main Street</a>.</p>
+</section>
+
+<section class="gray pad" id="schools"><div class="wrap">
+ <h2 class="big">Home of the Patriots.</h2>
+ <p class="lead">Spencer-Owen Community Schools serves about 2,170 students from pre-K through 12th grade in six schools.</p>
+ <div class="btns left"><a class="btn" href="https://www.socs.k12.in.us/">Visit the district site</a><a class="lnk" href="https://socsk12inus.powerschool.com/public/">PowerSchool</a><a class="lnk" href="https://ovpatriots.com/">Patriot athletics</a></div>
+ <div class="cards three">{{SCHOOLS}}</div>
+ <div class="pair">
+  <div class="tile"><h3>District office</h3><p>205 E Hillside Ave, Spencer<br><a href="tel:8128292233">812-829-2233</a></p><p>Register a student, find bus and lunch information, or watch a board meeting from the district site.</p></div>
+  <div class="tile"><h3>Owen County Public Library</h3><p>10 S Montgomery St, Spencer<br><a href="tel:8128293392">812-829-3392</a></p><p>Mon–Thu 9–8, Fri 9–6, Sat 9–3. Story times, 3D printing, adult education and a bookmobile. <a href="https://owenlib.org/">owenlib.org</a></p></div>
+ </div>
+</div></section>
+
+<section class="wrap pad" id="government">
+ <h2 class="big">Town or county?<br><span>Here’s who does what.</span></h2>
+ <div class="pair gov">
+  <div class="tile dark"><h3>Town of Spencer</h3><p>Sewer bills, streets, town police, zoning and town parks.</p><p>90 N West St<br><a href="tel:8128293213">812-829-3213</a></p><p>Mon, Tue, Thu, Fri 8:30–4:30, closed noon–1<br>Wed 8:30–noon</p><a class="btn" href="https://www.spencer.in.gov/">spencer.in.gov</a></div>
+  <div class="tile dark copper"><h3>Owen County</h3><p>Property taxes, courts, records, voting, sheriff, health and county roads.</p><p>60 S Main St<br><a href="tel:8128295000">812-829-5000</a></p><p>Mon–Fri 8–4, closed noon–1</p><a class="btn" href="https://www.owencounty.in.gov/">owencounty.in.gov</a></div>
+ </div>
+ <h3 class="mid">I need to…</h3>
+ <ul class="tasks">{{TASKS}}</ul>
+ <div class="alertbar"><p><strong>Get emergency alerts.</strong> Text “Alert” to <a href="sms:8126522335?body=Alert">812-652-2335</a> for county warnings about weather, roads and safety.</p></div>
+</section>
+
+<section class="black" id="outdoors">
+ <div class="feature">
+  <img loading="lazy" src="img/falls.webp" srcset="img/falls-s.webp 900w, img/falls.webp 1920w" sizes="100vw" width="1920" height="1280" alt="The waterfall and limestone canyon at McCormick’s Creek State Park in winter">
+  <div class="feature-t"><h2 class="big">McCormick’s Creek.</h2><p class="lead">Indiana’s first state park starts two miles from the square. Walk a limestone canyon, stand by the falls and look for Wolf Cave.</p></div>
+ </div>
+ <div class="wrap pad">
+  <div class="status"><h3>Open, with some closures (December 2026)</h3><p>The park, nature center, Canyon Inn, cabins and some trails are open. The campground and some trails are still closed after the March 2023 tornado, and the saddle barn is closed. <a href="https://www.in.gov/dnr/state-parks/parks-lakes/mccormicks-creek-state-park/">Check the park page before you go.</a></p></div>
+  <dl class="stats onblack"><div><dt>Park hours, daily</dt><dd>7–11</dd><dd class="sm">AM to PM</dd></div><div><dt>Nature center</dt><dd>9:30–5</dd></div><div><dt>Park office</dt><dd class="sm"><a href="tel:8128292235">812-829-2235</a></dd></div><div><dt>Canyon Inn</dt><dd class="sm"><a href="tel:8128294881">812-829-4881</a></dd></div></dl>
+  <h3 class="mid">Pick a trail</h3>
+  <ul class="trails">
+   <li><b>Trail 3</b><span>Rugged · 0.8 mi</span>Down to the falls and through the canyon. You’ll cross the creek without a bridge.</li>
+   <li><b>Trail 5</b><span>Moderate · 2.0 mi</span>A loop through Wolf Cave Nature Preserve.</li>
+   <li><b>Trail 7</b><span>Moderate · 1.8 mi</span>Along the canyon rim and down to the White River.</li>
+   <li><b>Trail 9</b><span>Easy · 1.2 mi</span>A gentle loop from the Deer Run parking area.</li>
+  </ul>
+  <div class="bento">
+   <article class="b wide"><img loading="lazy" src="img/forest.webp" srcset="img/forest-s.webp 900w, img/forest.webp 1920w" sizes="(max-width:760px) 100vw, 1100px" width="1920" height="1440" alt="Evening light through the woods at McCormick’s Creek State Park"><div><h3>Owen-Putnam State Forest</h3><p>More than 6,500 acres for hiking, horses, hunting, fishing and mountain biking, with a 50-foot sandstone bluff. Campsites are simple and first come, first served.</p><p><a href="https://www.in.gov/dnr/forestry/properties/owen-putnam-state-forest/">Maps and camping</a> · <a href="tel:8128292462">812-829-2462</a></p></div></article>
+   <article class="b"><img loading="lazy" src="img/winter-falls.webp" srcset="img/winter-falls-s.webp 900w, img/winter-falls.webp 1920w" sizes="(max-width:760px) 100vw, 540px" width="1920" height="1280" alt="A snowy waterfall in Owen County at sunrise"><div><h3>Cataract Falls</h3><p>Often called Indiana’s largest waterfall by volume, on Mill Creek near Cataract.</p><p><a href="https://www.in.gov/dnr/state-parks/parks-lakes/cagles-mill-lake-lieber-and-cataract-falls-sra/">Plan a visit</a></p></div></article>
+   <article class="b"><img loading="lazy" src="img/river.webp" srcset="img/river-s.webp 900w, img/river.webp 1920w" sizes="(max-width:760px) 100vw, 540px" width="1920" height="1440" alt="The White River lined with trees"><div><h3>MYPath and Cooper Commons</h3><p>A paved, accessible riverfront trail, plus the town park with playgrounds and shelters.</p><p><a href="http://mypathtrail.org/">Trail map and walks</a></p></div></article>
+  </div>
+  <p class="note">Also worth the drive: <a href="https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/greens-bluff/">Green’s Bluff Nature Preserve</a>, with hemlocks, cliffs and a trail extension opened in 2025, and <a href="https://www.pinewoodsgc.com/">Pine Woods Golf Course</a>.</p>
+ </div>
+</section>
+
+<section class="wrap pad" id="events">
+ <h2 class="big">There’s always something on.</h2>
+ <div class="pair">
+  <div class="tile"><h3>The Tivoli Theatre</h3><p>A 1928 movie house, restored and back on the square’s edge with new films every weekend and free throwbacks midweek.</p><p>Fri 7 PM, Sat 2 and 7 PM, Sun 2 PM<br>24 N Washington St · <a href="tel:8127148069">812-714-8069</a></p><a class="btn" href="https://www.spencertivoli.org/">See what’s playing</a></div>
+  <div class="tile photo"><img loading="lazy" src="img/drive-in.webp" width="888" height="651" alt="The sign and screen at the Cinema 67 Drive-In"><div><h3>Cinema 67 Drive-In</h3><p>Movies under the stars in the warmer months. <a href="https://www.facebook.com/Cinema-67-Drive-In-Theater-112175598825027/">Check the season</a></p></div></div>
+ </div>
+ <div id="datedbox"><h3 class="mid">Coming up</h3><ul class="dated" id="dated">{{DATED}}</ul></div>
+ <h3 class="mid">Every year</h3>
+ <ol class="year">{{YEAR}}</ol>
+ <p class="note">For exact dates, see the <a href="https://www.sweetowencvb.org/event-calendar">Sweet Owen visitors bureau calendar</a>, the <a href="https://www.myowencountychamber.com/chamber-events">Chamber events page</a> or the <a href="https://owenlib.org/events">library calendar</a>.</p>
+</section>
+
+<section class="gray pad" id="history"><div class="wrap">
+ <h2 class="big">Good stone. Good stories.</h2>
+ <p class="lead">Spencer was laid out in 1820 and named for Captain Spier Spencer, who died at the Battle of Tippecanoe. Its landmarks are still in daily use.</p>
+ </div>
+ <div class="rail" tabindex="0" role="region" aria-label="Landmark photos, scroll sideways">
+  <figure><img loading="lazy" src="img/doughboy-s.webp" width="900" height="900" alt="Doughboy statue in front of the courthouse"><figcaption><b>Owen County Courthouse</b>Built 1910–1911 in limestone, with a copper dome and a four-sided Seth Thomas clock. The Doughboy statue stands out front.</figcaption></figure>
+  <figure><img loading="lazy" src="img/town-hall-s.webp" width="900" height="675" alt="Stone town hall with a bell tower"><figcaption><b>Old Town Hall and Fire Station</b>A stone landmark on Washington Street, on the National Register of Historic Places.</figcaption></figure>
+  <figure><img loading="lazy" src="img/carnegie-s.webp" width="900" height="675" alt="Brick Carnegie library building"><figcaption><b>Carnegie Library</b>Opened in January 1912. Today it’s the Heritage & Culture Center, with a museum, coffee and gifts. Closed in winter.</figcaption></figure>
+  <figure><img loading="lazy" src="img/square-s.webp" width="900" height="506" alt="Brick storefronts on Main Street"><figcaption><b>The courthouse square</b>Brick storefronts on Main Street, home to local shops and a restored “liar’s bench” for storytellers.</figcaption></figure>
+  <figure><img loading="lazy" src="img/creek-s.webp" width="900" height="675" alt="Green creek at McCormick’s Creek State Park"><figcaption><b>McCormick’s Creek</b>Named for settler John Wesley McCormick. Stone from its quarry went into the Indiana Statehouse.</figcaption></figure>
+ </div>
+ <div class="wrap"><p class="note">Go deeper with the <a href="https://owencountyindhistory.org/Carnegie/index-carnegie.html">Owen County Heritage & Culture Center</a> or the <a href="https://owenlib.org/genealogy">library’s genealogy department</a>.</p></div>
+</section>
+
+<section class="wrap pad" id="numbers">
+ <h2 class="big">Numbers worth saving.</h2>
+ <p class="lead">Tap to call. Owen County has no hospital, so for an emergency call 911.</p>
+ <div class="nums">{{NUMBERS}}</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p><b>This is an independent community guide.</b> It isn’t run by the Town of Spencer, Owen County or any business listed. Details were checked {{CHECKED}} and can change, so please confirm before you rely on them.</p>
+ <p>See something wrong or missing? <a href="https://github.com/strouac/spencer-indiana/issues/new">Suggest a change</a> (needs a free GitHub account).</p>
+ <details><summary>Photo credits</summary><p>Photos are from Wikimedia Commons, resized and cropped for this page.</p><ul>{{CREDITS}}</ul></details>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
